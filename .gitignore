@@ -1,0 +1,28 @@
+
+# Dependencies
+node_modules/
+
+# Hardhat generated files
+artifacts/
+cache/
+
+# Local backup
+backup_local/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Editor settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

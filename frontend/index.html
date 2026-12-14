@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CertiTrust | Blockchain Certificate System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+                <h2>CertiTrust</h2>
+                <span>Blockchain System</span>
+            </div>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="navigation">
+
+            <button class="nav-link active" data-page="dashboard">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </button>
+
+            <button class="nav-link" data-page="issue">
+                <i class="fa-solid fa-file-circle-plus"></i>
+                Issue Certificate
+            </button>
+
+            <button class="nav-link" data-page="verify">
+                <i class="fa-solid fa-shield-check"></i>
+                Verify Certificate
+            </button>
+
+            <button class="nav-link" data-page="manage">
+                <i class="fa-solid fa-folder-open"></i>
+                Manage Certificates
+            </button>
+
+            <button class="nav-link" data-page="transactions">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Transactions
+            </button>
+
+        </nav>
+
+        <div class="network-info">
+            <span class="network-dot"></span>
+            <div>
+                <strong>Sepolia Testnet</strong>
+                <small id="networkStatus">Not Connected</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Decentralized Certificate Verification System</p>
+            </div>
+
+            <button id="connectWallet" class="wallet-btn">
+                <i class="fa-solid fa-wallet"></i>
+                Connect Wallet
+            </button>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+
+            <div class="welcome-card">
+
+                <div>
+                    <span class="eyebrow">
+                        BLOCKCHAIN POWERED
+                    </span>
+
+                    <h2>Secure. Transparent. Verifiable.</h2>
+
+                    <p>
+                        Manage and verify digital certificates
+                        using blockchain technology and IPFS.
+                    </p>
+
+                    <button class="primary-btn" data-target="verify">
+                        Verify Certificate
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="hero-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-certificate"></i>
+                    <p>Total Certificates</p>
+                    <h2 id="totalCertificates">—</h2>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <p>Valid Certificates</p>
+                    <h2 id="validCertificates">—</h2>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-ban"></i>
+                    <p>Revoked Certificates</p>
+                    <h2 id="revokedCertificates">—</h2>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-link"></i>
+                    <p>Blockchain Network</p>
+                    <h2 class="network-text">Sepolia</h2>
+                </div>
+
+            </div>
+
+
+            <!-- RECENT TRANSACTIONS -->
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Recent Transactions</h3>
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Certificate ID</th>
+                                <th>Activity</th>
+                                <th>Transaction Hash</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentTransactions">
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    Blockchain belum terhubung.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ISSUE CERTIFICATE -->
+        <section id="issue" class="page">
+
+            <div class="panel">
+
+                <h2>Issue New Certificate</h2>
+
+                <p class="description">
+                    Register a new certificate on the blockchain.
+                </p>
+
+                <form id="issueForm">
+
+                    <div class="form-group">
+                        <label for="certificateId">Certificate ID</label>
+                        <input type="text"
+                               id="certificateId"
+                               placeholder="CERT-005"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipientName">Recipient Name</label>
+                        <input type="text"
+                               id="recipientName"
+                               placeholder="Mahasiswa Demo"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="certificateTitle">Certificate Title</label>
+                        <input type="text"
+                               id="certificateTitle"
+                               placeholder="Seminar Cyber Security"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ipfsCID">IPFS CID</label>
+                        <input type="text"
+                               id="ipfsCID"
+                               placeholder="Paste CID from Pinata"
+                               required>
+                    </div>
+
+                    <a href="https://pinata.cloud/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="secondary-btn">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        Open Pinata IPFS
+                    </a>
+
+                    <button type="submit" class="primary-btn">
+                        <i class="fa-solid fa-link"></i>
+                        Issue Certificate
+                    </button>
+
+                </form>
+
+                <div id="issueResult" class="result-box" aria-live="polite"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VERIFY CERTIFICATE -->
+        <section id="verify" class="page">
+
+            <div class="panel">
+
+                <h2>Verify Certificate</h2>
+
+                <p class="description">
+                    Check certificate authenticity and status
+                    directly from the blockchain.
+                </p>
+
+                <form id="verifyForm">
+
+                    <div class="form-group">
+                        <label for="verifyId">Certificate ID</label>
+
+                        <input type="text"
+                               id="verifyId"
+                               placeholder="Enter certificate ID"
+                               required>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Verify Certificate
+                    </button>
+
+                </form>
+
+                <div id="verifyResult" class="result-box" aria-live="polite"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MANAGE CERTIFICATES -->
+        <section id="manage" class="page">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Manage Certificates</h2>
+
+                    <button id="refreshCertificates" class="secondary-btn">
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Certificate ID</th>
+                                <th>Recipient</th>
+                                <th>Title</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="certificateList">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    Blockchain belum terhubung.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRANSACTION HISTORY -->
+        <section id="transactions" class="page">
+
+            <div class="panel">
+
+                <h2>Blockchain Transactions</h2>
+
+                <p class="description">
+                    Monitor certificate issuance and revocation
+                    recorded on the blockchain.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Certificate ID</th>
+                                <th>Activity</th>
+                                <th>Transaction Hash</th>
+                                <th>Block</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionList">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    Blockchain belum terhubung.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            CertiTrust &copy; 2026 |
+            Decentralized Certificate Verification System
+        </footer>
+
+    </main>
+
+
+    <!-- NOTIFICATION -->
+    <div id="toast" class="toast" role="status"></div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
