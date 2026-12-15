@@ -847,7 +847,8 @@ function renderTransactions(
 async function refreshAll() {
     const results = await Promise.allSettled([
         loadDashboard(),
-        loadCertificates()
+        loadCertificates(),
+        loadTransactions()
     ]);
 
     for (const result of results) {
