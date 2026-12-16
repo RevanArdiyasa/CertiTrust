@@ -1,13 +1,16 @@
+# ==========================================
+# CERTITRUST - GIT IGNORE
+# ==========================================
 
 # Dependencies
 node_modules/
+backend/node_modules/
 
 # Hardhat generated files
 artifacts/
 cache/
-
-# Local backup
-backup_local/
+coverage/
+coverage.json
 
 # Environment variables and secrets
 .env
@@ -16,8 +19,18 @@ backup_local/
 *.pem
 *.key
 
+# Local backup
+backup_local/
+
+# Archives and installers
+*.zip
+*.rar
+*.7z
+*.exe
+
 # Logs
 *.log
+npm-debug.log*
 
 # Editor settings
 .vscode/

@@ -1,4 +1,3 @@
-
 // ==========================================
 // CERTITRUST - BLOCKCHAIN CONFIGURATION
 // ==========================================
@@ -19,14 +18,14 @@ const NETWORKS = Object.freeze({
         CHAIN_ID: 11155111,
         CHAIN_ID_HEX: "0xaa36a7",
         RPC_URL: "",
-        CONTRACT_ADDRESS: "",
+        CONTRACT_ADDRESS: "0x2d4d8492a718c75aede4dd8d4ab0b1b662c281f8",
+        DEPLOYMENT_BLOCK: 12347988,
         EXPLORER_URL: "https://sepolia.etherscan.io"
     })
 
 });
 
-// Tetap menggunakan blockchain lokal
-const ACTIVE_NETWORK = "LOCAL";
+const ACTIVE_NETWORK = "SEPOLIA";
 
 const CONFIG = {
 
@@ -70,4 +69,5 @@ console.log("Application:", CONFIG.APP_NAME);
 console.log("Network:", CONFIG.NETWORK_NAME);
 console.log("Chain ID:", CONFIG.CHAIN_ID);
 console.log("Contract:", CONFIG.CONTRACT_ADDRESS);
+console.log("Deployment Block:", CONFIG.DEPLOYMENT_BLOCK);
 console.log("====================================");

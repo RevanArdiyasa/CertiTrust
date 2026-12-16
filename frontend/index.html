@@ -60,7 +60,7 @@
         <div class="network-info">
             <span class="network-dot"></span>
             <div>
-                <strong>Sepolia Testnet</strong>
+               <strong id="networkName">Not Connected</strong>
                 <small id="networkStatus">Not Connected</small>
             </div>
         </div>
@@ -141,7 +141,7 @@
                 <div class="stat-card">
                     <i class="fa-solid fa-link"></i>
                     <p>Blockchain Network</p>
-                    <h2 class="network-text">Sepolia</h2>
+                   <h2 class="network-text">Not Connected</h2>
                 </div>
 
             </div>
@@ -220,21 +220,43 @@
                                required>
                     </div>
 
-                    <div class="form-group">
-                        <label for="ipfsCID">IPFS CID</label>
-                        <input type="text"
-                               id="ipfsCID"
-                               placeholder="Paste CID from Pinata"
-                               required>
-                    </div>
+                  <div class="form-group">
 
-                    <a href="https://pinata.cloud/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="secondary-btn">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                        Open Pinata IPFS
-                    </a>
+    <label for="certificatePDF">
+        Upload Certificate PDF
+    </label>
+
+    <input type="file"
+           id="certificatePDF"
+           accept=".pdf,application/pdf">
+
+</div>
+
+<button type="button"
+        id="uploadPDF"
+        class="secondary-btn">
+
+    <i class="fa-solid fa-cloud-arrow-up"></i>
+    Upload PDF to IPFS
+
+</button>
+
+<div id="uploadStatus"
+     role="status"
+     style="margin:15px 0; font-size:14px;">
+</div>
+
+<div class="form-group">
+
+    <label for="ipfsCID">IPFS CID</label>
+
+    <input type="text"
+           id="ipfsCID"
+           placeholder="CID generated automatically"
+           readonly
+           required>
+
+</div>
 
                     <button type="submit" class="primary-btn">
                         <i class="fa-solid fa-link"></i>
@@ -389,8 +411,9 @@
     <!-- JAVASCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
 
-    <script src="config.js"></script>
-    <script src="app.js"></script>
+   <script src="config.js"></script>
+<script src="app.js"></script>
+<script src="upload.js"></script>
 
 </body>
 </html>

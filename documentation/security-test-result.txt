@@ -1,0 +1,28 @@
+====================================
+   CERTITRUST - SECURITY TESTING
+====================================
+Network: Local Hardhat
+Contract: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+Owner: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Non-owner: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+====================================
+
+[PASS] Owner can issue certificate
+[PASS] Non-owner cannot issue certificate
+[PASS] Duplicate certificate is rejected
+[PASS] Empty certificate ID is rejected
+[PASS] Empty recipient name is rejected
+[PASS] Empty IPFS CID is rejected
+[PASS] Unknown certificate is rejected
+[PASS] Non-owner cannot revoke certificate
+[PASS] Owner can revoke certificate
+[PASS] Double revocation is rejected
+
+====================================
+        SECURITY TEST RESULT
+====================================
+Total Tests : 10
+Passed      : 10
+Failed      : 0
+====================================
+ALL TESTS PASSED

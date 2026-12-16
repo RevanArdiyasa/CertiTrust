@@ -1,386 +1,293 @@
-
-
-# 🛡️ CertiTrust
-
-
+# CertiTrust
 
 ### Decentralized Certificate Verification System
 
-
-
 ![Solidity](https://img.shields.io/badge/Solidity-0.8.20-blue)
-
-![Blockchain](https://img.shields.io/badge/Blockchain-Ethereum-purple)
-
-![Hardhat](https://img.shields.io/badge/Hardhat-Development-yellow)
-
+![Ethereum](https://img.shields.io/badge/Ethereum-Sepolia-purple)
+![Node.js](https://img.shields.io/badge/Node.js-Backend-green)
 ![IPFS](https://img.shields.io/badge/Storage-IPFS-teal)
+![Tests](https://img.shields.io/badge/Tests-10%2F10%20Passed-brightgreen)
 
-![Status](https://img.shields.io/badge/Status-Local_Prototype-green)
+## About CertiTrust
 
+CertiTrust is a Full-Stack Web3 Decentralized Application
+(DApp) designed to issue, verify, and revoke digital
+certificates using blockchain technology and decentralized
+file storage.
 
+The application uses Ethereum Sepolia Testnet to record
+certificate metadata and IPFS Content Identifiers (CID).
+Certificate PDF files are stored using Pinata or local IPFS.
 
-## 📖 About CertiTrust
+This project was developed as a final project for the
+Blockchain course at Universitas Pancasakti Tegal.
 
-
-
-CertiTrust is a decentralized application (DApp) designed to manage and verify digital certificates using blockchain technology and decentralized storage.
-
-
-
-The application records certificate metadata on an Ethereum-compatible blockchain and stores supporting PDF documents using IPFS.
-
-
-
-This project was developed as a university Blockchain final project.
-
-
-
-## ✨ Features
-
-
+## Features
 
 - Interactive blockchain dashboard
-
+- MetaMask wallet integration
+- Ethereum Sepolia Testnet integration
 - Digital certificate issuance
-
 - Certificate verification
-
 - Certificate revocation
-
-- IPFS document storage
-
+- Automatic PDF upload to IPFS
+- Automatic CID generation
+- Pinata API integration
+- Local IPFS storage support
 - Blockchain transaction history
-
+- Etherscan transaction links
 - Owner-based access control
+- Smart contract security testing
 
-- Duplicate certificate prevention
-
-- Input validation
-
-- Network validation
-
-
-
-## 🛠️ Technology Stack
-
-
+## Technology Stack
 
 | Technology | Purpose |
-
 |---|---|
-
-| Solidity | Smart contract development |
-
-| Hardhat | Local blockchain environment |
-
-| Ethereum | Blockchain architecture |
-
-| Ethers.js | Blockchain interaction |
-
-| HTML | Frontend structure |
-
-| CSS | User interface design |
-
-| JavaScript | Application logic |
-
-| IPFS | Decentralized file storage |
-
-| Pinata | IPFS file pinning |
-
-| Python | Local HTTP server |
-
-
-
-## 🏗️ System Architecture
-
-
-
-    User Interface
-
-          |
-
-          v
-
-       Ethers.js
-
-          |
-
-          v
-
-    Ethereum Blockchain
-
-          |
-
-          v
-
-    CertiTrust Smart Contract
-
-          |
-
-          v
-
-    Certificate Metadata & IPFS CID
-
-          |
-
-          v
-
-    IPFS Document Storage
-
-
-
-## 📂 Project Structure
-
-
-
-    CertiTrust/
-
-    ├── contracts/
-
-    │   └── CertiTrust.sol
-
-    ├── frontend/
-
-    │   ├── index.html
-
-    │   ├── style.css
-
-    │   ├── app.js
-
-    │   └── config.js
-
-    ├── scripts/
-
-    │   └── deploy.js
-
-    ├── documentation/
-
-    ├── hardhat.config.js
-
-    ├── package.json
-
-    ├── package-lock.json
-
-    ├── .gitignore
-
-    └── README.md
-
-
-
-## 🚀 Installation
-
-
-
-Requirements:
-
-
-
-- Node.js
-
-- npm
-
-- Python
-
-- Git
-
-
-
-Install dependencies:
-
-
-
-    npm ci
-
-
-
-Compile the smart contract:
-
-
-
-    npx hardhat compile
-
-
-
-Start the local blockchain:
-
-
-
-    npx hardhat node --hostname 127.0.0.1
-
-
-
-Open another terminal and deploy the contract:
-
-
-
-    npx hardhat run scripts/deploy.js --network localhost
-
-
-
-Copy the deployed contract address into:
-
-
-
-    frontend/config.js
-
-
-
-Start the frontend server:
-
-
-
-    cd frontend
-
-    python -m http.server 8000 --bind 127.0.0.1
-
-
-
-Open the application:
-
-
-
-    http://127.0.0.1:8000
-
-
-
-## 🔐 Security Features
-
-
-
-- Owner-only certificate issuance
-
-- Owner-only certificate revocation
-
-- Duplicate certificate rejection
-
-- Required field validation
-
-- Blockchain network validation
-
-- Smart contract existence validation
-
-- Transaction confirmation checking
-
-
-
-## 🧪 Testing Results
-
-
-
-| Test Case | Result |
-
+| Solidity 0.8.20 | Smart Contract |
+| Ethereum Sepolia | Blockchain Network |
+| Hardhat | Development and Testing |
+| Ethers.js v6 | Web3 Integration |
+| MetaMask | Wallet Authentication |
+| HTML | Frontend Structure |
+| CSS | User Interface |
+| JavaScript | Application Logic |
+| Node.js | Backend Runtime |
+| Express.js | REST API |
+| Multer | PDF Upload |
+| Dotenv | Environment Configuration |
+| IPFS Kubo | Local Storage |
+| Pinata | Public IPFS Storage |
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[CertiTrust Frontend]
+
+    B --> C[Ethers.js]
+    C --> D[MetaMask]
+    D --> E[Sepolia Smart Contract]
+
+    B --> F[Node.js and Express]
+    F --> G[Pinata API]
+    F --> H[Local IPFS Kubo]
+
+    G --> I[IPFS Storage]
+    H --> I
+
+    I -->|CID| F
+    F -->|CID| B
+    B -->|Certificate Metadata and CID| C
+
+    E --> J[Sepolia Etherscan]
+```
+
+## Smart Contract Deployment
+
+| Information | Value |
 |---|---|
+| Network | Ethereum Sepolia Testnet |
+| Chain ID | 11155111 |
+| Solidity Version | 0.8.20 |
+| Optimizer | Enabled |
+| Optimizer Runs | 200 |
+| EVM Version | Paris |
+| Deployment Block | 12347988 |
+| Verification | Verified |
+
+Contract Address:
+
+```text
+0x2D4D8492a718C75aeDE4Dd8d4AB0B1b662C281f8
+```
+
+Verified Smart Contract:
+
+https://sepolia.etherscan.io/address/0x2D4D8492a718C75aeDE4Dd8d4AB0B1b662C281f8#code
+
+## Project Structure
 
-| Certificate issuance | PASS |
+```text
+CertiTrust/
+|
+|-- backend/
+|   |-- .env.example
+|   |-- package.json
+|   |-- package-lock.json
+|   |-- server.js
+|
+|-- contracts/
+|   |-- CertiTrust.sol
+|
+|-- frontend/
+|   |-- index.html
+|   |-- style.css
+|   |-- config.js
+|   |-- app.js
+|   |-- upload.js
+|
+|-- scripts/
+|   |-- deploy.js
+|   |-- security-test.js
+|
+|-- documentation/
+|   |-- security-test-result.txt
+|
+|-- .gitignore
+|-- hardhat.config.js
+|-- package.json
+|-- start_CertiTrust.bat
+|-- README.md
+```
+
+## Installation
 
-| Certificate verification | PASS |
+Install the project dependencies:
 
-| Certificate revocation | PASS |
+```bash
+npm install
+```
+
+Install the backend dependencies:
+
+```bash
+cd backend
+npm install
+```
+
+Create a local `.env` file using `.env.example`.
+
+```env
+STORAGE_PROVIDER=local
+PINATA_JWT=
+```
 
-| Duplicate certificate rejection | PASS |
+Local storage requires a running IPFS Kubo daemon.
 
-| Unknown certificate rejection | PASS |
+For Pinata mode, an authorized service administrator
+must configure the storage provider and API credentials.
 
-| Unauthorized issuance simulation | PASS |
+Never commit the `.env` file or API credentials.
 
-| Unauthorized revocation simulation | PASS |
+## Running the Application
 
-| Empty certificate ID rejection | PASS |
+For local IPFS testing, start Kubo:
 
-| Empty recipient rejection | PASS |
+```bash
+ipfs daemon --offline
+```
+
+Start the backend from the backend directory:
 
-| Empty certificate title rejection | PASS |
+```bash
+node server.js
+```
 
-| Empty IPFS CID rejection | PASS |
+Open the application in Firefox:
+
+http://127.0.0.1:8001
 
+The Windows launcher is also available:
 
+```cmd
+start_CertiTrust
+```
 
-## 🌐 Network Configuration
+The launcher assumes the configured Firefox and Kubo
+installation paths exist on the user's computer.
 
+## API Endpoints
 
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/health | Backend configuration status |
+| POST | /api/upload | Upload PDF to IPFS |
 
-- Current network: Hardhat Local Blockchain
+Maximum PDF upload size: 10 MB.
 
-- Chain ID: 31337
+## Smart Contract Functions
 
-- RPC URL: http://127.0.0.1:8545
+| Function | Description |
+|---|---|
+| issueCertificate() | Register a new certificate |
+| verifyCertificate() | Read certificate information |
+| revokeCertificate() | Revoke certificate validity |
+| getTotalCertificates() | Retrieve total certificates |
+| getCertificateIds() | Retrieve certificate IDs |
+| owner() | Retrieve contract owner |
 
-- Sepolia deployment: Pending
+## Security Implementation
 
-- MetaMask integration: Pending
+CertiTrust implements:
 
-- Etherscan verification: Pending
+- Owner-based access control
+- Solidity require-based input validation
+- Duplicate certificate prevention
+- Revocation validation
+- Solidity arithmetic safety checks
+- No external calls in issue and revoke functions
+- Server-side PDF validation
+- Environment-based API credential storage
+- Testnet network validation
 
+## Security Testing
 
+Security tests are performed using the local Hardhat network.
 
-## ⚠️ Limitations
+Run the tests from the project root:
 
+```bash
+npx hardhat run scripts/security-test.js --network hardhat
+```
 
+### Test Results
 
-- This application is an educational prototype.
+| Test Scenario | Result |
+|---|---|
+| Owner certificate issuance | PASS |
+| Unauthorized certificate issuance | PASS |
+| Duplicate certificate ID | PASS |
+| Empty certificate ID | PASS |
+| Empty recipient name | PASS |
+| Empty IPFS CID | PASS |
+| Unknown certificate verification | PASS |
+| Unauthorized certificate revocation | PASS |
+| Owner certificate revocation | PASS |
+| Double certificate revocation | PASS |
 
-- Local blockchain data is reset when the node is restarted.
+Total Tests: 10
 
-- Blockchain records do not independently guarantee the authenticity of PDF contents.
+Passed: 10
 
-- Public IPFS files should not contain confidential information.
+Failed: 0
 
-- IPFS availability depends on file retention and pinning.
+Test Pass Rate: 100%
 
-- CID validation is limited.
+These results apply to the tested scenarios and do not
+constitute a comprehensive smart contract security audit.
 
-- The project has not undergone a professional security audit.
+## Limitations
 
-- Local test accounts must never be used on public networks.
+- The application is deployed on a testnet.
+- Certificate issuance is restricted to the contract owner.
+- IPFS availability depends on storage and pinning services.
+- PDF content is not automatically compared with blockchain
+  metadata.
+- Local IPFS offline mode does not guarantee public access.
+- Public blockchain and IPFS records should not contain
+  confidential personal information.
 
-- Some dependency security advisories remain unresolved.
+## Academic Information
 
+- University: Universitas Pancasakti Tegal
+- Study Program: Information Systems
+- Course: Blockchain
+- Project: Final Examination (UAS)
+- Project Name: CertiTrust
+- Year: 2026
 
+## Disclaimer
 
-## 🗺️ Roadmap
-
-
-
-- [x] Smart contract development
-
-- [x] Frontend development
-
-- [x] Local blockchain deployment
-
-- [x] IPFS integration
-
-- [x] Functional testing
-
-- [x] Basic security testing
-
-- [ ] MetaMask integration
-
-- [ ] Sepolia testnet deployment
-
-- [ ] Etherscan contract verification
-
-- [ ] Final project whitepaper
-
-
-
-## 🎓 Academic Project
-
-
-
-CertiTrust — Decentralized Certificate Verification System
-
-
-
-Developed for a university Blockchain course.
-
-
-
-## 📌 Disclaimer
-
-
-
-This project is intended for educational and research purposes only. It is not intended for production certificate issuance or real financial transactions.
-
-
-
+CertiTrust is an educational blockchain prototype.
+It uses testnet tokens and fictional certificate documents
+for development and demonstration purposes.
